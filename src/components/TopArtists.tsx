@@ -6,7 +6,7 @@ import { Art, Section, useMore } from './Shared';
 export function TopArtists({ artists }: { artists: Artist[] }) {
   const [shown, more] = useMore(artists, 6);
   return (
-    <Section icon={Crown} title="Your Top Artists">
+    <Section id="artists" icon={Crown} title="Your Top Artists">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {shown.map((a, i) => (
           <div key={a.key} className="bg-zinc-900 rounded-lg p-6 hover:bg-zinc-800 transition-all">

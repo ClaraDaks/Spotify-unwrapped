@@ -25,7 +25,7 @@ const list = 'bg-zinc-900 rounded-lg p-3 sm:p-6 space-y-2';
 export function TopSongs({ songs }: { songs: Song[] }) {
   const [shown, more] = useMore(songs, 10);
   return (
-    <Section icon={Music} title="Your Top Songs">
+    <Section id="songs" icon={Music} title="Your Top Songs">
       <ol className={list}>{shown.map((s, i) => <Row key={s.key} i={i} song={s} main={plural(s.plays, 'play')} sub={duration(s.minutes)} />)}</ol>
       {more}
     </Section>
@@ -36,7 +36,7 @@ export function OnReplay({ replays }: { replays: Replay[] }) {
   const [shown, more] = useMore(replays, 5);
   if (!replays.length) return null;
   return (
-    <Section icon={Repeat} title="On Replay" note="Songs you looped back to back, or kept coming back to in one day">
+    <Section id="replay" icon={Repeat} title="On Replay" note="Songs you looped back to back, or kept coming back to in one day">
       <ol className={list}>
         {shown.map((s, i) => (
           <Row key={s.key} i={i} song={s} main={s.inARow >= 2 ? `${s.inARow}x in a row` : `${s.bestDayPlays}x in one day`} sub={`${s.bestDayPlays}x on ${dayLabel(s.bestDay)}`} />

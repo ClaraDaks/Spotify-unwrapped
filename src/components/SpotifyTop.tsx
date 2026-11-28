@@ -37,7 +37,7 @@ export function SpotifyTop() {
     return () => ctl.abort();
   }, [range]);
   return (
-    <Section icon={Star} title="Spotify's Own Ranking" note="Spotify's view of your favorites. It uses its own time windows and shares no play counts.">
+    <Section id="spotify" icon={Star} title="Spotify's Own Ranking" note="Spotify's view of your favorites. It uses its own time windows and shares no play counts.">
       <div className="flex flex-wrap gap-2 mb-4">
         {RANGES.map(([id, label]) => <button key={id} aria-pressed={range === id} onClick={() => setRange(id)} className={pill(range === id)}>{label}</button>)}
       </div>

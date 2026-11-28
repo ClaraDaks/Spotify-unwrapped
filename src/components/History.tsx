@@ -32,7 +32,7 @@ export function History({ range, refresh }: { range: Range; refresh: number }) {
   };
 
   return (
-    <Section icon={Icon} title="Listening History" note={plural(page.total, 'listen')}>
+    <Section id="history" icon={Icon} title="Listening History" note={plural(page.total, 'listen')}>
       <label className="flex items-center gap-3 bg-zinc-900 rounded-full px-5 py-3 mb-4">
         <Search className="w-4 h-4 text-zinc-400" />
         <input aria-label="Search history" className="bg-transparent flex-1 outline-none placeholder:text-zinc-400" placeholder="Search a song, artist or album" value={q} onChange={(e) => setQ(e.target.value)} />

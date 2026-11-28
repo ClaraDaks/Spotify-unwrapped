@@ -61,7 +61,7 @@ export function Facts({ stats }: { stats: Stats }) {
   if (f.offlinePct != null) items.push(['Offline', `${f.offlinePct}%`, 'of imported listens']);
   if (s.podcastMinutes > 0) items.push(['Podcasts', duration(s.podcastMinutes), 'not counted above']);
   return (
-    <Section icon={Lightbulb} title="Nice to Know">
+    <Section id="facts" icon={Lightbulb} title="Nice to Know">
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {items.map(([k, v, sub]) => (
           <div key={k} className="bg-zinc-900 rounded-lg p-4">
@@ -116,7 +116,7 @@ export function Charts({ stats }: { stats: Stats }) {
   const { unit, points } = stats.trend;
   const grid = <CartesianGrid vertical={false} stroke="#27272a" />;
   return (
-    <Section icon={Zap} title="Your Listening Patterns">
+    <Section id="patterns" icon={Zap} title="Your Listening Patterns">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {points.length > 1 && (
           <Card title={`Minutes per ${unit}`} wide>
@@ -174,7 +174,7 @@ export function Charts({ stats }: { stats: Stats }) {
 export function Discoveries({ stats }: { stats: Stats }) {
   if (!stats.discoveries.length) return null;
   return (
-    <Section icon={Compass} title="New Discoveries" note="Artists you heard for the first time">
+    <Section id="discoveries" icon={Compass} title="New Discoveries" note="Artists you heard for the first time">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.discoveries.map((d) => (
           <div key={d.name} className="bg-zinc-900 rounded-lg p-4">

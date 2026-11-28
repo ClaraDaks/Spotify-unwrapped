@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { History } from './components/History';
 import { pill } from './components/Shared';
+import { Sidebar, type SectionId } from './components/Sidebar';
 import { SpotifyTop } from './components/SpotifyTop';
 import { Charts, Discoveries, Facts, Summary } from './components/StatsVisuals';
 import { TimePeriodSelector } from './components/TimePeriodSelector';
@@ -79,6 +80,19 @@ export default function App() {
 
   const stats = loaded?.stats;
   const empty = status?.total === 0;
+  const hasStats = !!stats && !!status && !empty;
+  const hasSongs = hasStats && stats.summary.songs > 0;
+  const sections: SectionId[] = [];
+  if (hasStats) sections.push('overview');
+  if (hasSongs) {
+    sections.push('artists', 'songs');
+    if (stats.replays.length) sections.push('replay');
+    if (stats.albums.length) sections.push('albums');
+    sections.push('facts', 'patterns');
+    if (stats.discoveries.length) sections.push('discoveries');
+  }
+  if (hasStats) sections.push('history');
+  if (status?.connected) sections.push('spotify');
   const pick = () => files.current?.click();
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-zinc-900 to-black text-white">
@@ -88,7 +102,9 @@ export default function App() {
         e.target.value = '';
         if (list.length) importFiles(list);
       }} />
-      <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
+      <div className="max-w-[1500px] mx-auto px-4 xl:flex xl:gap-8">
+      {sections.length > 1 && <Sidebar ids={sections} />}
+      <main className="flex-1 min-w-0 max-w-7xl mx-auto py-8 space-y-8">
         {(error || status?.error) && <p role="alert" className="bg-red-950 border border-red-800 rounded-lg p-4">{error || `Spotify sync problem: ${status?.error}`}</p>}
         {notice && <p role="status" className="bg-zinc-900 border border-zinc-700 rounded-lg p-4">{notice}</p>}
         {status && !status.connected && (
@@ -109,14 +125,14 @@ export default function App() {
             <button onClick={pick} disabled={busy} className="text-green-500 underline">Import files</button>
           </div>
         )}
-        {status && !empty && <TimePeriodSelector selected={period} onChange={setPeriod} />}
-        {stats && status && !empty && (
+        {status && !empty && <div id="overview" tabIndex={-1} className="scroll-mt-20 xl:scroll-mt-8 outline-none"><TimePeriodSelector selected={period} onChange={setPeriod} /></div>}
+        {hasStats && (
           <div className={`space-y-12 ${loaded.period !== period ? 'opacity-60' : ''}`}>
             {stats.coverage.first != null && loaded.range.from < stats.coverage.first && loaded.period.id !== 'all' && (
               <p className="text-center text-sm text-zinc-400">Your data starts on {date(stats.coverage.first)}, so this period is only partly covered.</p>
             )}
             <Summary stats={stats} range={loaded.range} />
-            {stats.summary.songs > 0 && (
+            {hasSongs && (
               <>
                 <div className="flex items-center gap-2 text-sm text-zinc-400">
                   Rank by
@@ -136,6 +152,7 @@ export default function App() {
         )}
         {status?.connected && <SpotifyTop />}
       </main>
+      </div>
     </div>
   );
 }

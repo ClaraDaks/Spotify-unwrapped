@@ -7,7 +7,7 @@ export function TopAlbums({ albums }: { albums: Album[] }) {
   const [shown, more] = useMore(albums, 10);
   if (!albums.length) return null;
   return (
-    <Section icon={Disc3} title="Your Top Albums">
+    <Section id="albums" icon={Disc3} title="Your Top Albums">
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {shown.map((a, i) => (
           <div key={a.key} className="bg-zinc-900 rounded-lg p-4 hover:bg-zinc-800 transition-all min-w-0">
