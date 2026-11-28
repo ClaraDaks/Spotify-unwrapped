@@ -1,63 +1,35 @@
 import { Crown, Play } from 'lucide-react';
-import { Artist } from '../utils/mockData';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import type { Artist } from '../utils/api';
+import { duration, plural } from '../utils/format';
+import { Art, Section, useMore } from './Shared';
 
-interface TopArtistsProps {
-  artists: Artist[];
-}
-
-export function TopArtists({ artists }: TopArtistsProps) {
+export function TopArtists({ artists }: { artists: Artist[] }) {
+  const [shown, more] = useMore(artists, 6);
   return (
-    <section>
-      <div className="flex items-center gap-3 mb-6">
-        <Crown className="w-6 h-6 text-green-500" />
-        <h2 className="text-3xl">Your Top Artists</h2>
-      </div>
-      
+    <Section icon={Crown} title="Your Top Artists">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {artists.map((artist, index) => (
-          <div
-            key={artist.id}
-            className="bg-zinc-900 rounded-lg p-6 hover:bg-zinc-800 transition-all group cursor-pointer"
-          >
+        {shown.map((a, i) => (
+          <div key={a.key} className="bg-zinc-900 rounded-lg p-6 hover:bg-zinc-800 transition-all">
             <div className="flex items-start gap-4">
-              <div className="relative">
-                <div className="text-5xl opacity-30 absolute -top-2 -left-2 group-hover:opacity-50 transition-opacity">
-                  {index + 1}
-                </div>
-                <ImageWithFallback
-                  src={artist.image}
-                  alt={artist.name}
-                  className="w-24 h-24 rounded-full object-cover relative z-10"
-                />
+              <div className="relative flex-shrink-0">
+                <Art src={a.image} className="w-24 h-24 rounded-full" />
+                <span className="absolute -top-1 -left-1 bg-black/80 rounded-full px-2 py-1 text-xs">#{i + 1}</span>
               </div>
-              
               <div className="flex-1 min-w-0">
-                <h3 className="text-xl mb-1 truncate">{artist.name}</h3>
-                <p className="text-green-500 mb-2">{artist.genre}</p>
-                <div className="flex items-center gap-2 text-zinc-400 text-sm">
-                  <Play className="w-4 h-4" />
-                  <span>{artist.playCount.toLocaleString()} plays</span>
-                </div>
-                <p className="text-zinc-400 text-sm mt-2">
-                  {artist.minutesListened.toLocaleString()} minutes
-                </p>
+                <h3 className="text-xl mb-1 truncate">{a.name}</h3>
+                {a.genre && <p className="text-green-500 mb-2 truncate">{a.genre}</p>}
+                <p className="flex items-center gap-2 text-zinc-400 text-sm"><Play className="w-4 h-4" />{plural(a.plays, 'play')}</p>
+                <p className="text-zinc-400 text-sm mt-2">{duration(a.minutes)}</p>
               </div>
             </div>
-            
             <div className="mt-4 pt-4 border-t border-zinc-800">
-              <p className="text-sm text-zinc-400 mb-2">Top Songs:</p>
-              <ul className="space-y-1">
-                {artist.topSongs.slice(0, 3).map((song, i) => (
-                  <li key={i} className="text-sm text-zinc-300 truncate">
-                    {i + 1}. {song}
-                  </li>
-                ))}
-              </ul>
+              <p className="text-sm text-zinc-400 mb-2">Top songs</p>
+              <ol className="space-y-1">{a.songs.map((s, n) => <li key={n} className="text-sm text-zinc-300 truncate">{n + 1}. {s}</li>)}</ol>
             </div>
           </div>
         ))}
       </div>
-    </section>
+      {more}
+    </Section>
   );
 }

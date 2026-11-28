@@ -1,46 +1,27 @@
-import { Disc3, Heart } from 'lucide-react';
-import { Album } from '../utils/mockData';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { Disc3 } from 'lucide-react';
+import type { Album } from '../utils/api';
+import { duration, plural } from '../utils/format';
+import { Art, Section, useMore } from './Shared';
 
-interface TopAlbumsProps {
-  albums: Album[];
-}
-
-export function TopAlbums({ albums }: TopAlbumsProps) {
+export function TopAlbums({ albums }: { albums: Album[] }) {
+  const [shown, more] = useMore(albums, 10);
+  if (!albums.length) return null;
   return (
-    <section>
-      <div className="flex items-center gap-3 mb-6">
-        <Disc3 className="w-6 h-6 text-green-500" />
-        <h2 className="text-3xl">Your Top Albums</h2>
-      </div>
-      
+    <Section icon={Disc3} title="Your Top Albums">
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        {albums.map((album, index) => (
-          <div
-            key={album.id}
-            className="bg-zinc-900 rounded-lg p-4 hover:bg-zinc-800 transition-all group cursor-pointer"
-          >
+        {shown.map((a, i) => (
+          <div key={a.key} className="bg-zinc-900 rounded-lg p-4 hover:bg-zinc-800 transition-all min-w-0">
             <div className="relative mb-3">
-              <ImageWithFallback
-                src={album.cover}
-                alt={album.title}
-                className="w-full aspect-square rounded object-cover"
-              />
-              <div className="absolute top-2 right-2 bg-black/70 backdrop-blur-sm rounded-full px-2 py-1 text-xs">
-                #{index + 1}
-              </div>
+              <Art src={a.image} className="w-full aspect-square rounded" />
+              <span className="absolute top-2 right-2 bg-black/70 rounded-full px-2 py-1 text-xs">#{i + 1}</span>
             </div>
-            
-            <h3 className="truncate mb-1">{album.title}</h3>
-            <p className="text-sm text-zinc-400 truncate mb-2">{album.artist}</p>
-            
-            <div className="flex items-center justify-between text-xs text-zinc-500">
-              <span>{album.playCount} plays</span>
-              {album.isFavorite && <Heart className="w-4 h-4 fill-green-500 text-green-500" />}
-            </div>
+            <h3 className="truncate mb-1">{a.title}</h3>
+            <p className="text-sm text-zinc-400 truncate mb-2">{a.artist}</p>
+            <p className="text-xs text-zinc-400">{plural(a.plays, 'play')} · {duration(a.minutes)}</p>
           </div>
         ))}
       </div>
-    </section>
+      {more}
+    </Section>
   );
 }
